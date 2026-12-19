@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kdata-works MCP Workbench · config generator for 12 public-data MCP servers</title>
+<meta name="description" content="Pick from 12 hosted MCP servers for SEC, Treasury, FDIC, CVE, FDA, NHTSA and procurement data. Copy a Claude Code, Cursor or Claude Desktop config and estimate cost on Apify's $5 free credit.">
+<link rel="canonical" href="https://minjuuuun.github.io/kdata-works-mcp-servers/">
+<meta property="og:title" content="kdata-works MCP Workbench">
+<meta property="og:description" content="12 public-data MCP servers, 72 tools. Build a config, browse tool schemas, estimate cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minjuuuun.github.io/kdata-works-mcp-servers/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to server list</a>
+<header class="top">
+  <div class="top-title">
+    <h1>kdata-works MCP Workbench</h1>
+    <p>Pick public-data MCP servers, copy a working client config, and see what $5 of Apify credit covers.</p>
+  </div>
+  <nav class="top-links" aria-label="Project">
+    <a id="repo-link" href="https://github.com/minjuuuun/kdata-works-mcp-servers">Source on GitHub</a>
+    <a href="catalog.json">catalog.json</a>
+  </nav>
+</header>
+
+<main class="bench">
+  <section class="pick" aria-labelledby="pick-h">
+    <h2 id="pick-h" class="visually-hidden">Choose servers</h2>
+    <div class="filters">
+      <div class="seg" role="tablist" aria-label="Filter by area" id="group-tabs"></div>
+    </div>
+    <div class="bundles">
+      <span class="bundles-label" id="bundles-label">Start from a workflow</span>
+      <div class="bundle-list" role="group" aria-labelledby="bundles-label" id="bundle-list"></div>
+    </div>
+    <div id="bundle-note" class="bundle-note" hidden></div>
+    <div class="ledger-head" aria-hidden="true">
+      <span></span><span>Server and official source</span><span class="num">Tools</span><span class="num">Per call</span>
+    </div>
+    <ul id="ledger" class="ledger" aria-label="MCP servers"></ul>
+    <div class="ledger-foot">
+      <span id="sel-count" class="sel-count" aria-live="polite"></span>
+      <button type="button" class="link-btn" id="select-visible">Select shown</button>
+      <button type="button" class="link-btn" id="clear-sel">Clear</button>
+    </div>
+  </section>
+
+  <section class="explore" aria-labelledby="explore-h" id="explorer">
+    <h2 id="explore-h" class="visually-hidden">Tool explorer</h2>
+    <div id="explorer-body"><p class="muted">Loading catalog…</p></div>
+  </section>
+
+  <aside class="out" aria-label="Config and cost">
+    <section class="panel config" aria-labelledby="config-h">
+      <div class="panel-head">
+        <h2 id="config-h">Client config</h2>
+        <div class="seg seg-small" role="tablist" aria-label="Client" id="client-tabs"></div>
+      </div>
+      <p id="config-hint" class="hint"></p>
+      <div class="code-wrap">
+        <pre class="code" id="config-code" tabindex="0" aria-label="Generated config"></pre>
+        <button type="button" class="copy" id="copy-config">Copy</button>
+      </div>
+      <div id="cli-block" class="cli-block">
+        <p class="hint">Or add them from a shell where APIFY_TOKEN is set. Single quotes keep the token out of your shell history and the stored config.</p>
+        <div class="code-wrap">
+          <pre class="code" id="cli-code" tabindex="0" aria-label="claude mcp add commands"></pre>
+          <button type="button" class="copy" id="copy-cli">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel cost" aria-labelledby="cost-h">
+      <div class="panel-head">
+        <h2 id="cost-h">Cost on Apify credit</h2>
+      </div>
+      <label class="slider-label" for="calls">Agent tool calls per day <output id="calls-out" for="calls">40</output></label>
+      <input type="range" id="calls" min="1" max="500" step="1" value="40">
+      <dl class="figures">
+        <div><dt>Per month (30 days)</dt><dd id="fig-month">–</dd></div>
+        <div><dt>$5 free credit lasts</dt><dd id="fig-days">–</dd></div>
+        <div><dt>Calls on $5</dt><dd id="fig-calls">–</dd></div>
+      </dl>
+      <div id="cost-bars" class="bars" aria-label="Cost by server"></div>
+      <p class="hint" id="cost-assume"></p>
+    </section>
+  </aside>
+</main>
+
+<section class="offline" aria-labelledby="offline-h">
+  <div class="offline-head">
+    <h2 id="offline-h">Offline datasets and templates</h2>
+    <p class="hint">One-time download on Gumroad. These are files you open locally. They do not call the MCP servers above and are not updated automatically.</p>
+  </div>
+  <table class="offline-table">
+    <thead>
+      <tr><th scope="col">Product</th><th scope="col">What is in the download</th><th scope="col" class="num">Price</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="https://kdataworks.gumroad.com/l/oggwhz">UK Visa Sponsor Shortlist — Offline Register Comparison and CSV</a></th>
+        <td>GOV.UK sponsor register snapshot of 11 December 2026 as CSV, with an offline page to filter it and compare it against a newer register you download yourself. No job vacancies.</td>
+        <td class="num">$19</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://kdataworks.gumroad.com/l/ydjtnl">Event Print Desk — CSV Name Badges and Folded Table Tents</a></th>
+        <td>One offline HTML file. Import up to 250 guests from CSV in desktop Chrome, print 8 badges or 2 folded table tents per A4 or US Letter sheet, and reprint a single guest. Team licence for up to 5 people.</td>
+        <td class="num">$19</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://kdataworks.gumroad.com/l/zolkyj">DAAD &amp; Erasmus Mundus Scholarship Shortlist — 344 Programmes, Offline Tool and CSV</a></th>
+        <td>CSV of 344 programmes (145 DAAD, 199 Erasmus Mundus) with an offline tool to save and export shortlists. 16 entries carry a date lead; confirm the current call at the official link.</td>
+        <td class="num">$15</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="foot">
+  <p id="foot-note">Rates are proposals. Check the live Apify Store price before use. Each server runs single-tenant in your own Apify account.</p>
+  <p><a href="https://github.com/minjuuuun/kdata-works-mcp-servers">github.com/minjuuuun/kdata-works-mcp-servers</a></p>
+</footer>
+<noscript><p class="noscript">This workbench needs JavaScript to read catalog.json. The raw catalog is at <a href="catalog.json">catalog.json</a>.</p></noscript>
+</body>
+</html>

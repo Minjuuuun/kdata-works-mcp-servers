@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minjuuuun/package-registry-deps-mcp-server",
+  "title": "Package Registry & Dependencies MCP Server",
+  "description": "6 tools. Compare packages, dependencies, downloads, licenses and OpenSSF Scorecards.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdata-works--package-registry-deps-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

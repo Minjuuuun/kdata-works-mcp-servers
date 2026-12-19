@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "cve-osv-security-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--cve-osv-security-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "package-registry-deps-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--package-registry-deps-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "dns-rdap-domain-intel-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--dns-rdap-domain-intel-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}

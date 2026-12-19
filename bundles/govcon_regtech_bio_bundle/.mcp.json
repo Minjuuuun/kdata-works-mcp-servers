@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "us-federal-register-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--us-federal-register-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "usaspending-govcon-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--usaspending-govcon-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "eu-ted-procurement-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--eu-ted-procurement-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "clinicaltrials-fda-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--clinicaltrials-fda-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "nhtsa-vehicle-safety-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--nhtsa-vehicle-safety-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}

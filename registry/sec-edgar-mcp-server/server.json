@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minjuuuun/sec-edgar-mcp-server",
+  "title": "SEC EDGAR MCP Server | Filings, XBRL & Form 4",
+  "description": "6 tools. Search SEC filings, trace Form 4 disclosures and compare US-GAAP financials.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdata-works--sec-edgar-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

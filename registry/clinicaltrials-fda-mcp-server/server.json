@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minjuuuun/clinicaltrials-fda-mcp-server",
+  "title": "ClinicalTrials.gov & FDA MCP Server | Trials, Drugs, 510(k)",
+  "description": "6 tools. Find trials, drug labels, adverse event reports, recalls and FDA 510(k) decisions.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdata-works--clinicaltrials-fda-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

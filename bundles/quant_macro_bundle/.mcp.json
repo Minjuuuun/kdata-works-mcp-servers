@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "sec-edgar-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--sec-edgar-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "us-treasury-macro-fx-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--us-treasury-macro-fx-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "fdic-bank-risk-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--fdic-bank-risk-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "defillama-crypto-tvl-yields-mcp-server": {
+      "type": "http",
+      "url": "https://kdata-works--defillama-crypto-tvl-yields-mcp-server.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}

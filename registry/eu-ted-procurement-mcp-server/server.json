@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minjuuuun/eu-ted-procurement-mcp-server",
+  "title": "EU TED Procurement MCP Server",
+  "description": "6 tools. Find EU tenders and awards by buyer, country or CPV code and summarize activity.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdata-works--eu-ted-procurement-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

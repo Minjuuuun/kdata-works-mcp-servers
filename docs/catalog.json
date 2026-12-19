@@ -1,0 +1,4823 @@
+{
+ "generated_from": [
+  "wave34_s34/t5_mcp_registry_kit/submissions/directory_forms.json",
+  "wave31_s31/mcp_release_v2",
+  "wave37_s37/t5_conversion_funnel_kit/bundles"
+ ],
+ "publisher": "kdata-works",
+ "repository": "https://github.com/minjuuuun/kdata-works-mcp-servers",
+ "auth_header": "Authorization: Bearer $APIFY_TOKEN",
+ "free_credit_usd": 5,
+ "pricing_status": "Proposed rates. Check the live Apify Store price before use.",
+ "groups": [
+  {
+   "id": "quant",
+   "label": "Quant & Macro",
+   "servers": [
+    "sec-edgar-mcp-server",
+    "us-treasury-macro-fx-mcp-server",
+    "fdic-bank-risk-mcp-server",
+    "defillama-crypto-tvl-yields-mcp-server"
+   ]
+  },
+  {
+   "id": "devsecops",
+   "label": "DevSecOps",
+   "servers": [
+    "cve-osv-security-mcp-server",
+    "package-registry-deps-mcp-server",
+    "dns-rdap-domain-intel-mcp-server"
+   ]
+  },
+  {
+   "id": "govcon",
+   "label": "GovCon & RegTech",
+   "servers": [
+    "us-federal-register-mcp-server",
+    "usaspending-govcon-mcp-server",
+    "eu-ted-procurement-mcp-server"
+   ]
+  },
+  {
+   "id": "bio",
+   "label": "Bio & Safety",
+   "servers": [
+    "clinicaltrials-fda-mcp-server",
+    "nhtsa-vehicle-safety-mcp-server"
+   ]
+  }
+ ],
+ "bundles": [
+  {
+   "id": "devsecops",
+   "title": "Dependency release review",
+   "description": "Prepare a change record for a dependency update with package metadata, published advisories and domain ownership checks.",
+   "servers": [
+    "cve-osv-security-mcp-server",
+    "package-registry-deps-mcp-server",
+    "dns-rdap-domain-intel-mcp-server"
+   ],
+   "example_tool": "get_npm_package_info",
+   "complete_rounds_on_5usd": 166,
+   "prompts": [
+    "Review the versions in my approved dependency list against OSV. Join package license and release metadata. Mark missing coverage separately from zero advisories.",
+    "For the advisory IDs in our patch ticket, summarize published fixed versions and CISA KEV status. Separate confirmed matches from ambiguous names.",
+    "For our own release notification domain, summarize SPF and DMARC records and the RDAP expiry date. List missing fields for the domain owner."
+   ],
+   "source": "wave37_s37/t5_conversion_funnel_kit/bundles/devsecops_bundle/README.md"
+  },
+  {
+   "id": "govcon_regtech_bio",
+   "title": "Procurement and regulatory watch",
+   "description": "Separate open opportunities from historical awards and regulatory notices in a weekly sourcing brief.",
+   "servers": [
+    "us-federal-register-mcp-server",
+    "usaspending-govcon-mcp-server",
+    "eu-ted-procurement-mcp-server",
+    "clinicaltrials-fda-mcp-server",
+    "nhtsa-vehicle-safety-mcp-server"
+   ],
+   "example_tool": "search_federal_awards",
+   "complete_rounds_on_5usd": 86,
+   "prompts": [
+    "Compare US federal awards for hospital equipment over the past year with open EU TED tenders. Show buyer, currency and date. Keep awarded amounts separate from estimates.",
+    "Find Federal Register notices on medical device labeling and recent FDA recalls for infusion pumps. Split comment deadlines from recall dates and include record IDs.",
+    "For a municipal fleet review, list NHTSA recalls for the 2022 Ford Transit and relevant federal safety notices. Separate model-specific recalls from proposed rules."
+   ],
+   "source": "wave37_s37/t5_conversion_funnel_kit/bundles/govcon_regtech_bio_bundle/README.md"
+  },
+  {
+   "id": "quant_macro",
+   "title": "Bank earnings and macro context",
+   "description": "Put a bank filing beside its regulatory figures, then check the rates and liquidity backdrop.",
+   "servers": [
+    "sec-edgar-mcp-server",
+    "us-treasury-macro-fx-mcp-server",
+    "fdic-bank-risk-mcp-server",
+    "defillama-crypto-tvl-yields-mcp-server"
+   ],
+   "example_tool": "get_bank_profile",
+   "complete_rounds_on_5usd": 125,
+   "prompts": [
+    "Find the latest JPMorgan Chase 10-Q and the FDIC profile of its main US bank. Show the filing date, legal names and identifiers. Flag any difference in reporting entity.",
+    "Compare the last two available quarters of FDIC deposits with Treasury interest rates. Keep the original units and list the dates you matched.",
+    "Build a liquidity snapshot with Ethereum TVL, stablecoin totals and EUR/USD. Label timestamps and flag stale observations before comparing them."
+   ],
+   "source": "wave37_s37/t5_conversion_funnel_kit/bundles/quant_macro_bundle/README.md"
+  }
+ ],
+ "servers": [
+  {
+   "slug": "sec-edgar-mcp-server",
+   "key": "sec-edgar",
+   "title": "SEC EDGAR MCP Server | Filings, XBRL & Form 4",
+   "name": "SEC EDGAR MCP Server",
+   "summary": "6 tools. Search SEC filings, trace Form 4 disclosures and compare US-GAAP financials.",
+   "description": "Search SEC filings, read US-GAAP financial facts, track Form 4 disclosures and compare up to five companies via MCP or an Apify Dataset.",
+   "directory_category": "Finance",
+   "group": "quant",
+   "tags": [
+    "sec",
+    "edgar",
+    "xbrl"
+   ],
+   "remote_url": "https://kdata-works--sec-edgar-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {
+     "compare_companies": 2
+    },
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "url": "https://www.sec.gov/edgar/search/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [
+    "SEC_USER_AGENT"
+   ],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "compare_companies",
+    "note": "Arguments {\"tickers\":[\"AAPL\",\"MSFT\"]} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "currency": "USD",
+     "companies": [
+      {
+       "ticker": "AAPL",
+       "cik": "0000320193",
+       "name": "Apple Inc.",
+       "fiscalYearEnd": "2024-09-28",
+       "revenue": 391035000000,
+       "net_income": 93736000000,
+       "operating_income": 123216000000,
+       "netMarginPercent": 23.97
+      },
+      {
+       "ticker": "MSFT",
+       "cik": "0000789019",
+       "name": "MICROSOFT CORP",
+       "fiscalYearEnd": "2024-06-30",
+       "revenue": 245122000000,
+       "net_income": 88136000000,
+       "operating_income": 109433000000,
+       "netMarginPercent": 35.96
+      }
+     ]
+    }
+   },
+   "tools": [
+    {
+     "name": "resolve_company",
+     "description": "Find SEC names, CIKs and all share tickers by ticker or name.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "query": "Nvidia"
+     },
+     "example_source": "readme",
+     "output_note": "Up to 25 ticker-index matches with ten-digit CIKs and share classes. Exact ticker wins."
+    },
+    {
+     "name": "get_company_filings",
+     "description": "Recent SEC filings with document URLs. Filter by exact forms.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "company",
+       "type": "string",
+       "required": true,
+       "description": "Ticker or 1–10 digit CIK"
+      },
+      {
+       "name": "forms",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 20
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "company": "0000320193",
+      "forms": [
+       "10-K",
+       "10-Q",
+       "8-K"
+      ],
+      "limit": 5
+     },
+     "example_source": "readme",
+     "output_note": "Recent filings, accession numbers, dates and SEC document links. Exact form filters also accept 4, 13F-HR and S-1."
+    },
+    {
+     "name": "get_financial_facts",
+     "description": "USD annual and standalone quarterly US-GAAP facts, newest first per metric.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "company",
+       "type": "string",
+       "required": true,
+       "description": "Ticker or 1–10 digit CIK"
+      },
+      {
+       "name": "metrics",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 20,
+       "enum": [
+        "revenue",
+        "net_income",
+        "operating_income",
+        "eps",
+        "assets",
+        "liabilities",
+        "cash",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+       ]
+      },
+      {
+       "name": "period",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "annual",
+        "quarterly",
+        "both"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "company": "AAPL",
+      "metrics": [
+       "revenue",
+       "eps",
+       "assets"
+      ],
+      "period": "both",
+      "limit": 8
+     },
+     "example_source": "readme",
+     "output_note": "Latest observations per metric, including source tags, dates, units and accessions."
+    },
+    {
+     "name": "search_filings_fulltext",
+     "description": "Search SEC filing text. Supply both ISO dates or neither.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "forms",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 20
+      },
+      {
+       "name": "start_date",
+       "type": "string",
+       "required": false,
+       "format": "date"
+      },
+      {
+       "name": "end_date",
+       "type": "string",
+       "required": false,
+       "format": "date"
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "supply chain",
+      "forms": [
+       "10-K"
+      ],
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31"
+     },
+     "example_source": "readme",
+     "output_note": "First page of SEC full-text matches with filing metadata. Use both dates or omit both."
+    },
+    {
+     "name": "get_insider_filings",
+     "description": "Recent Form 4 disclosures with possible reporters from SEC search.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "company",
+       "type": "string",
+       "required": true,
+       "description": "Ticker or 1–10 digit CIK"
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "company": "AAPL",
+      "limit": 5
+     },
+     "example_source": "readme",
+     "output_note": "Form 4 filings, filing/report dates and possible reporter names and CIKs."
+    },
+    {
+     "name": "compare_companies",
+     "description": "Compare 2–5 distinct tickers using each issuer’s latest annual period.",
+     "read_only": true,
+     "units": 2,
+     "params": [
+      {
+       "name": "tickers",
+       "type": "array<string>",
+       "required": true,
+       "minItems": 2,
+       "maxItems": 5
+      }
+     ],
+     "example_args": {
+      "tickers": [
+       "AAPL",
+       "MSFT"
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "Latest available annual comparison for 2–5 distinct issuers."
+    }
+   ]
+  },
+  {
+   "slug": "cve-osv-security-mcp-server",
+   "key": "cve-osv-security",
+   "title": "CVE & OSV Security MCP Server | NVD, CISA KEV & Packages",
+   "name": "CVE & OSV Security MCP Server",
+   "summary": "6 tools. Review CVEs, known exploitation and package advisories for up to 25 dependencies.",
+   "description": "Check package vulnerabilities, audit 25 dependencies per call, search NVD CVEs and track known exploitation with CISA KEV via MCP or Apify Dataset.",
+   "directory_category": "Security",
+   "group": "devsecops",
+   "tags": [
+    "osv",
+    "nvd",
+    "cisa-kev"
+   ],
+   "remote_url": "https://kdata-works--cve-osv-security-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": 0.0005,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "OSV",
+     "url": "https://osv.dev/"
+    },
+    {
+     "name": "NVD",
+     "url": "https://nvd.nist.gov/"
+    },
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [
+    "NVD_API_KEY"
+   ],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "audit_dependencies_batch",
+    "note": "Arguments {\"dependencies\":[{\"package\":\"lodash\",\"ecosystem\":\"npm\",\"version\":\"4.17.20\"},{\"package\":\"express\",\"ecosystem\":\"npm\",\"version\":\"4.21.2\"}]} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "dependencies": [
+      {
+       "package": "lodash",
+       "ecosystem": "npm",
+       "version": "4.17.20",
+       "vulnerability_count": 2,
+       "needs_fix": true,
+       "highest_severity": "HIGH",
+       "unknown_severity_count": 0,
+       "ids": [
+        "GHSA-35jh-r3h4-6jhm",
+        "GHSA-29mw-wpgm-hmr9"
+       ]
+      },
+      {
+       "package": "express",
+       "ecosystem": "npm",
+       "version": "4.21.2",
+       "vulnerability_count": 0,
+       "needs_fix": false,
+       "highest_severity": "NONE",
+       "unknown_severity_count": 0,
+       "ids": []
+      }
+     ],
+     "packages_with_findings": 1,
+     "unknown_severity_count": 0,
+     "severity_lookups_skipped": 0
+    }
+   },
+   "tools": [
+    {
+     "name": "check_package_vulnerabilities",
+     "description": "OSV advisories and fixes for a package and optional version.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "package",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "ecosystem",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "version",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "package": "demo",
+      "ecosystem": "npm",
+      "version": "1.0",
+      "limit": 5
+     },
+     "example_source": "readme",
+     "output_note": "{\"vulnerabilities\":[{\"id\":\"GHSA-aaaa-bbbb-cccc\",\"summary\":\"Example\",\"severity\":\"HIGH\",\"fixed_versions\":[\"2.0\"],\"references\":[\"https://example.org\"]}],\"has_more\":false}"
+    },
+    {
+     "name": "get_vulnerability_details",
+     "description": "Look up an OSV or CVE ID and cross-check CISA KEV.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "vuln_id",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "vuln_id": "CVE-2021-12345"
+     },
+     "example_source": "readme",
+     "output_note": "{\"nvd\":{\"cvss_score\":7.5},\"osv\":{\"fixed_versions\":[\"2.0\"]},\"in_cisa_kev\":true,\"warnings\":[]}"
+    },
+    {
+     "name": "search_cves",
+     "description": "Search NVD descriptions by keyword and optional CVSS v3 severity, newest CVEs first.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "keyword",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "severity",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "keyword": "demo",
+      "severity": "HIGH",
+      "limit": 3
+     },
+     "example_source": "readme",
+     "output_note": "{\"total\":1,\"cves\":[{\"id\":\"CVE-2021-12345\",\"cvss_score\":7.5,\"cvss_vector\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N\",\"cwe\":[\"CWE-20\"],\"published\":\"2021-01-01\",\"description\":\"Example\"}]}"
+    },
+    {
+     "name": "search_cisa_kev",
+     "description": "Filter known exploited vulnerabilities, newest first.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "vendor",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "product",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "ransomware_only",
+       "type": "boolean",
+       "required": false,
+       "default": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "example",
+      "vendor": "Acme",
+      "product": "App",
+      "ransomware_only": true
+     },
+     "example_source": "readme",
+     "output_note": "{\"matched\":1,\"vulnerabilities\":[{\"cveID\":\"CVE-2021-12345\",\"knownRansomwareCampaignUse\":\"Known\"}]}"
+    },
+    {
+     "name": "get_recent_cisa_kev",
+     "description": "KEV additions over the last N UTC calendar days including today.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "days",
+       "type": "integer",
+       "required": false,
+       "default": 30,
+       "minimum": 1,
+       "maximum": 36500
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "days": 30,
+      "limit": 5
+     },
+     "example_source": "readme",
+     "output_note": "{\"catalog_version\":\"v1\",\"total_catalog\":2,\"matched\":1,\"vulnerabilities\":[{\"dateAdded\":\"2026-01-01\",\"cveID\":\"CVE-2021-12345\"}]}"
+    },
+    {
+     "name": "audit_dependencies_batch",
+     "description": "Audit up to 25 pinned package versions with OSV.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "dependencies",
+       "type": "array<object>",
+       "required": true,
+       "minItems": 1,
+       "maxItems": 25
+      }
+     ],
+     "example_args": {
+      "dependencies": [
+       {
+        "package": "demo",
+        "ecosystem": "npm",
+        "version": "1.0"
+       }
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "{\"packages_with_findings\":1,\"dependencies\":[{\"package\":\"demo\",\"vulnerability_count\":1,\"highest_severity\":\"HIGH\",\"unknown_severity_count\":0,\"needs_fix\":true}]}"
+    }
+   ]
+  },
+  {
+   "slug": "clinicaltrials-fda-mcp-server",
+   "key": "clinicaltrials-fda",
+   "title": "ClinicalTrials.gov & FDA MCP Server | Trials, Drugs, 510(k)",
+   "name": "ClinicalTrials.gov & FDA MCP Server",
+   "summary": "6 tools. Find trials, drug labels, adverse event reports, recalls and FDA 510(k) decisions.",
+   "description": "Search ClinicalTrials.gov studies, FDA drug labels, FAERS reports, recalls and 510(k) decisions via six MCP tools or an Apify Dataset.",
+   "directory_category": "Healthcare",
+   "group": "bio",
+   "tags": [
+    "clinicaltrials",
+    "openfda",
+    "faers"
+   ],
+   "remote_url": "https://kdata-works--clinicaltrials-fda-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.015,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "ClinicalTrials.gov",
+     "url": "https://clinicaltrials.gov/"
+    },
+    {
+     "name": "openFDA",
+     "url": "https://open.fda.gov/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [
+    "OPENFDA_API_KEY"
+   ],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "search_clinical_trials",
+    "note": "Arguments {\"condition\":\"Asthma\",\"phase\":\"PHASE3\",\"limit\":1} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "total": 48,
+     "studies": [
+      {
+       "nctId": "NCT05000000",
+       "title": "Example Phase 3 Study of an Inhaled Therapy in Severe Asthma",
+       "sponsor": "Example Pharma",
+       "phases": [
+        "PHASE3"
+       ],
+       "status": "RECRUITING",
+       "primaryOutcomes": [
+        {
+         "measure": "Annualized rate of severe asthma exacerbations"
+        }
+       ],
+       "completionDate": {
+        "date": "2027-06",
+        "type": "ESTIMATED"
+       },
+       "url": "https://clinicaltrials.gov/study/NCT05000000"
+      }
+     ],
+     "source": "https://clinicaltrials.gov/api/v2/studies",
+     "notice": "Public records only. No diagnosis, treatment or prescribing advice. Reports do not establish causality or incidence. Verify original records."
+    }
+   },
+   "tools": [
+    {
+     "name": "search_clinical_trials",
+     "description": "Search ClinicalTrials.gov by one or more study filters.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "condition",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "drug",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "sponsor",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "country",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "phase",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "PHASE1",
+        "PHASE2",
+        "PHASE3",
+        "PHASE4"
+       ]
+      },
+      {
+       "name": "status",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "RECRUITING",
+        "NOT_YET_RECRUITING",
+        "ENROLLING_BY_INVITATION",
+        "ACTIVE_NOT_RECRUITING",
+        "COMPLETED",
+        "SUSPENDED",
+        "TERMINATED",
+        "WITHDRAWN",
+        "UNKNOWN",
+        "AVAILABLE",
+        "NO_LONGER_AVAILABLE",
+        "TEMPORARILY_NOT_AVAILABLE",
+        "APPROVED_FOR_MARKETING",
+        "WITHHELD"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 5,
+       "minimum": 1,
+       "maximum": 10
+      }
+     ],
+     "example_args": {
+      "condition": "asthma",
+      "status": "RECRUITING"
+     },
+     "example_source": "readme",
+     "output_note": "NCT ID, title, lead sponsor, phase, status, primary outcomes and completion date with type"
+    },
+    {
+     "name": "get_trial_details",
+     "description": "Read protocol, eligibility, sites and posted result summaries.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "nctId",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "nctId": "NCT04280705"
+     },
+     "example_source": "readme",
+     "output_note": "Protocol modules, eligibility, first 100 sites, first five posted outcomes, first three participant-flow periods and adverse event groups"
+    },
+    {
+     "name": "search_fda_drug_labels",
+     "description": "Read FDA label sections by drug or active ingredient.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "drug",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "ingredient",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 5,
+       "minimum": 1,
+       "maximum": 10
+      }
+     ],
+     "example_args": {
+      "drug": "Advil",
+      "ingredient": "ibuprofen",
+      "limit": 1
+     },
+     "example_source": "readme",
+     "output_note": "Label ID, manufacturer, indications, warnings, boxed warning, administration and contraindications when available"
+    },
+    {
+     "name": "get_fda_adverse_events",
+     "description": "Top reaction terms and recent FAERS reports mentioning a drug. No causal inference.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "drug",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "startDate",
+       "type": "string",
+       "required": false,
+       "description": "Inclusive FDA receipt date YYYYMMDD"
+      },
+      {
+       "name": "endDate",
+       "type": "string",
+       "required": false,
+       "description": "Inclusive FDA receipt date YYYYMMDD"
+      },
+      {
+       "name": "serious",
+       "type": "boolean",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 5,
+       "minimum": 1,
+       "maximum": 10
+      }
+     ],
+     "example_args": {
+      "drug": "ibuprofen",
+      "startDate": "20240101",
+      "endDate": "20241231",
+      "serious": true
+     },
+     "example_source": "readme",
+     "output_note": "Top reported reactions and recent report IDs, dates, seriousness codes and reaction terms"
+    },
+    {
+     "name": "search_fda_recalls",
+     "description": "Search FDA enforcement records by product category, keyword and recall class.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "category",
+       "type": "string",
+       "required": true,
+       "enum": [
+        "drug",
+        "device",
+        "food"
+       ]
+      },
+      {
+       "name": "keyword",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "classification",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "Class I",
+        "Class II",
+        "Class III"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 5,
+       "minimum": 1,
+       "maximum": 10
+      }
+     ],
+     "example_args": {
+      "category": "food",
+      "keyword": "milk",
+      "classification": "Class II"
+     },
+     "example_source": "readme",
+     "output_note": "Recall number, firm, product, classification, reason, dates, distribution and status"
+    },
+    {
+     "name": "search_fda_510k_devices",
+     "description": "Find FDA 510(k) decisions by device, applicant or product code.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "device",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "applicant",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "productCode",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 5,
+       "minimum": 1,
+       "maximum": 10
+      }
+     ],
+     "example_args": {
+      "device": "infusion pump",
+      "applicant": "Baxter",
+      "productCode": "FRN"
+     },
+     "example_source": "readme",
+     "output_note": "K number, decision, date, applicant, device, product code and advisory committee"
+    }
+   ]
+  },
+  {
+   "slug": "us-treasury-macro-fx-mcp-server",
+   "key": "us-treasury-macro-fx",
+   "title": "US Treasury & FX MCP Server | Debt, Auctions, Budget, ECB",
+   "name": "US Treasury & FX MCP Server",
+   "summary": "6 tools. Track US debt, auctions, interest rates, budget balances and ECB exchange rates.",
+   "description": "Query US national debt, Treasury rates and auctions, federal budget balances and ECB reference exchange rates via MCP or an Apify Dataset.",
+   "directory_category": "Finance",
+   "group": "quant",
+   "tags": [
+    "treasury",
+    "ecb",
+    "fx"
+   ],
+   "remote_url": "https://kdata-works--us-treasury-macro-fx-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": 0.0005,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "Fiscal Data",
+     "url": "https://fiscaldata.treasury.gov/"
+    },
+    {
+     "name": "ECB",
+     "url": "https://data.ecb.europa.eu/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "get_us_national_debt",
+    "note": "Arguments {\"limit\":1} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "unit": "USD",
+     "records": [
+      {
+       "date": "2026-12-17",
+       "total": "38450123456789.12",
+       "public": "31012345678901.23",
+       "intragovernmental": "7437777777887.89",
+       "change": "12345678901.23"
+      }
+     ],
+     "annual": {
+      "from_date": "2025-12-17",
+      "to_date": "2026-12-17",
+      "change": "2190123456789.12",
+      "change_pct": 6.04
+     }
+    }
+   },
+   "tools": [
+    {
+     "name": "get_us_national_debt",
+     "description": "Daily US debt in USD, prior observation and year-over-year changes.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      },
+      {
+       "name": "start_date",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "end_date",
+       "type": "string|null",
+       "required": false
+      }
+     ],
+     "example_args": {
+      "limit": 1,
+      "start_date": "2024-01-01",
+      "end_date": "2024-01-05"
+     },
+     "example_source": "readme",
+     "output_note": "{\"records\":[{\"date\":\"2024-01-05\",\"total\":\"110.00\",\"public\":\"80.00\",\"intragovernmental\":\"30.00\",\"change\":\"2.00\"}],\"annual\":{\"from_date\":\"2023-01-05\",\"to_date\":\"2024-01-05\",\"change\":\"10.00\",\"change_pct\":10}}"
+    },
+    {
+     "name": "get_treasury_interest_rates",
+     "description": "Latest average rates (%) by security. Try Bills, Notes, Bonds, TIPS or FRNs.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "security_desc",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "security_desc": "Treasury Bills",
+      "limit": 1
+     },
+     "example_source": "readme",
+     "output_note": "{\"date\":\"2024-01-31\",\"rates\":[{\"security_desc\":\"Treasury Bills\",\"rate_pct\":4.125}]}"
+    },
+    {
+     "name": "get_treasury_auctions",
+     "description": "Completed auctions by type (Bill, Note, Bond, TIPS, FRN) and term (e.g. 10-Year).",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "security_type",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "security_term",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "security_type": "Note",
+      "security_term": "10-Year",
+      "limit": 1
+     },
+     "example_source": "readme",
+     "output_note": "{\"auctions\":[{\"auction_date\":\"2024-01-10\",\"issue_date\":\"2024-01-16\",\"maturity_date\":\"2034-01-16\",\"high_yield\":4.25,\"bid_to_cover_ratio\":2.6}]}"
+    },
+    {
+     "name": "get_federal_budget_summary",
+     "description": "Monthly federal receipts, outlays and balance with period totals.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 12,
+       "minimum": 1,
+       "maximum": 120
+      }
+     ],
+     "example_args": {
+      "limit": 1
+     },
+     "example_source": "readme",
+     "output_note": "{\"months\":[{\"date\":\"2024-10-31\",\"receipts\":\"100.25\",\"outlays\":\"150\",\"balance\":\"-49.75\"}],\"totals\":{\"receipts\":\"100.25\",\"outlays\":\"150\",\"balance\":\"-49.75\"}}"
+    },
+    {
+     "name": "get_fx_rates",
+     "description": "ECB reference rates via Frankfurter. Comma-separated symbols and optional conversion.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "base",
+       "type": "string",
+       "required": false,
+       "default": "USD"
+      },
+      {
+       "name": "symbols",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "date",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "amount",
+       "type": "number|null",
+       "required": false,
+       "minimum": 0
+      }
+     ],
+     "example_args": {
+      "base": "USD",
+      "symbols": "EUR,JPY",
+      "date": "2024-01-05",
+      "amount": 100
+     },
+     "example_source": "readme",
+     "output_note": "{\"date\":\"2024-01-05\",\"base\":\"USD\",\"rates\":{\"EUR\":0.9,\"JPY\":145},\"converted\":{\"EUR\":90,\"JPY\":14500}}"
+    },
+    {
+     "name": "get_fx_timeseries",
+     "description": "Daily ECB rates and changes by currency. Dates inclusive, one year per query.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "start_date",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "end_date",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "base",
+       "type": "string",
+       "required": false,
+       "default": "USD"
+      },
+      {
+       "name": "symbols",
+       "type": "string",
+       "required": false,
+       "default": "EUR,JPY,GBP,KRW"
+      }
+     ],
+     "example_args": {
+      "start_date": "2024-01-04",
+      "end_date": "2024-01-05",
+      "base": "USD",
+      "symbols": "KRW"
+     },
+     "example_source": "readme",
+     "output_note": "{\"rates\":{\"2024-01-04\":{\"KRW\":1300},\"2024-01-05\":{\"KRW\":1313}},\"summary\":{\"KRW\":{\"start\":1300,\"end\":1313,\"low\":1300,\"high\":1313,\"change_pct\":1}}}"
+    }
+   ]
+  },
+  {
+   "slug": "defillama-crypto-tvl-yields-mcp-server",
+   "key": "defillama-crypto-tvl-yields",
+   "title": "DeFiLlama Crypto MCP Server | TVL, Fees & DEX Volume",
+   "name": "DeFiLlama Crypto MCP Server",
+   "summary": "6 tools. Compare DeFi TVL, stablecoins, protocol fees, DEX volume and token prices.",
+   "description": "Rank chains and protocols by TVL, track stablecoin pegs, fees, revenue and DEX volume, and fetch token prices via MCP or an Apify Dataset.",
+   "directory_category": "Finance",
+   "group": "quant",
+   "tags": [
+    "defillama",
+    "defi",
+    "tvl"
+   ],
+   "remote_url": "https://kdata-works--defillama-crypto-tvl-yields-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": 0.0005,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "DefiLlama",
+     "url": "https://defillama.com/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "get_chain_tvl_rankings",
+    "note": "Arguments {\"limit\":3} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "chains": [
+      {
+       "name": "Ethereum",
+       "tvl_usd": 60000000000,
+       "share_pct": 60.0,
+       "rank": 1
+      },
+      {
+       "name": "Solana",
+       "tvl_usd": 9000000000,
+       "share_pct": 9.0,
+       "rank": 2
+      },
+      {
+       "name": "BSC",
+       "tvl_usd": 6500000000,
+       "share_pct": 6.5,
+       "rank": 3
+      }
+     ],
+     "count": 3,
+     "matched": 412,
+     "total_tvl_usd": 100000000000
+    }
+   },
+   "tools": [
+    {
+     "name": "get_chain_tvl_rankings",
+     "description": "Rank chains by TVL in USD with global TVL shares.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      },
+      {
+       "name": "min_tvl_usd",
+       "type": "number",
+       "required": false,
+       "default": 0,
+       "minimum": 0
+      }
+     ],
+     "example_args": {
+      "limit": 20,
+      "min_tvl_usd": 0
+     },
+     "example_source": "readme",
+     "output_note": "Descending USD TVL. Share uses all chains before the minimum and limit. Default 20 rows."
+    },
+    {
+     "name": "search_protocols",
+     "description": "Search name, slug or ticker. Filter by exact category and chain.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "category",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "chain",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "aave",
+      "category": "Lending",
+      "chain": "Ethereum",
+      "limit": 15
+     },
+     "example_source": "readme",
+     "output_note": "Substring match on name, slug or symbol. Category and chain are exact, case-insensitive filters. Returns global TVL, 1d and 7d percentage changes and up to ten chain names."
+    },
+    {
+     "name": "get_protocol_tvl",
+     "description": "Current USD TVL, top chains and up to 30 UTC days for a slug like aave.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "slug",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "recent_days",
+       "type": "integer",
+       "required": false,
+       "default": 14,
+       "minimum": 1,
+       "maximum": 30
+      }
+     ],
+     "example_args": {
+      "slug": "aave",
+      "recent_days": 14
+     },
+     "example_source": "readme",
+     "output_note": "Use a lowercase slug from search. Latest recorded TVL, ten largest chains and 1–30 calendar days ending at the latest observation. Last sample per UTC day wins. Missing dates are skipped. Change compares the first and last returned observations and is null for one sample or a zero base."
+    },
+    {
+     "name": "get_stablecoin_overview",
+     "description": "Stablecoins by market cap, price, USD peg deviation and top chains.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      },
+      {
+       "name": "symbol",
+       "type": "string|null",
+       "required": false
+      }
+     ],
+     "example_args": {
+      "limit": 15,
+      "symbol": "USDC"
+     },
+     "example_source": "readme",
+     "output_note": "Circulating units times USD price. Share uses all priced assets before symbol filtering. The top five chains show token units. For USD pegs, a price of 0.999 gives −10 basis points. Other pegs have null deviation."
+    },
+    {
+     "name": "get_protocol_fees_and_dex_volume",
+     "description": "Rank by 24h fees or DEX volume. Chain selects active protocols, totals remain global.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "metric",
+       "type": null,
+       "required": false,
+       "default": "fees",
+       "enum": [
+        "fees",
+        "dexs"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      },
+      {
+       "name": "chain",
+       "type": "string|null",
+       "required": false
+      }
+     ],
+     "example_args": {
+      "metric": "fees",
+      "limit": 15
+     },
+     "example_source": "readme",
+     "output_note": "Descending 24h totals in USD with 7d and 30d totals. Fees mode adds revenue from a separate dailyRevenue query when available. Missing revenue is null. A failed revenue request adds a warning. Chain selects protocols operating there. All periods remain global."
+    },
+    {
+     "name": "get_token_prices",
+     "description": "Up to 20 comma-separated IDs like coingecko:bitcoin or ethereum:0x followed by 40 hex digits.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "coins",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "coins": "coingecko:bitcoin,coingecko:ethereum,coingecko:solana"
+     },
+     "example_source": "readme",
+     "output_note": "Send 1–20 comma-separated CoinGecko IDs or EVM chain names with a full 40-hex-digit address after 0x. Quotes include USD price, confidence and Unix timestamp when supplied. Partial results list missing IDs."
+    }
+   ]
+  },
+  {
+   "slug": "us-federal-register-mcp-server",
+   "key": "us-federal-register",
+   "title": "US Federal Register MCP Server | Rules & Executive Orders",
+   "name": "US Federal Register MCP Server",
+   "summary": "6 tools. Find US rules, comment deadlines, executive orders and public inspection filings.",
+   "description": "Search US federal rules, public comment deadlines, executive orders, agencies and public inspection filings. Use MCP or run a one-shot Apify Actor.",
+   "directory_category": "Government",
+   "group": "govcon",
+   "tags": [
+    "federal-register",
+    "rules",
+    "regulations"
+   ],
+   "remote_url": "https://kdata-works--us-federal-register-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.015,
+    "start_usd": 0.0005,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "Federal Register",
+     "url": "https://www.federalregister.gov/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "get_open_comment_rules",
+    "note": "Arguments {\"agency\":\"environmental-protection-agency\",\"limit\":1} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "documents": [
+      {
+       "document_number": "2026-24512",
+       "title": "Air Plan Approval; Example State; Regional Haze Plan",
+       "type": "Proposed Rule",
+       "agencies": [
+        {
+         "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+         "name": "Environmental Protection Agency",
+         "id": 145,
+         "slug": "environmental-protection-agency"
+        }
+       ],
+       "publication_date": "2026-12-01",
+       "html_url": "https://www.federalregister.gov/documents/2026/12/01/2026-24512/air-plan-approval",
+       "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-01/pdf/2026-24512.pdf",
+       "abstract": "The EPA proposes to approve a state plan revision.",
+       "comments_close_on": "2027-01-30",
+       "comment_url": "https://www.regulations.gov/commenton/EPA-R00-OAR-2026-0001-0001"
+      }
+     ],
+     "count": 1,
+     "as_of": "2026-12-19"
+    }
+   },
+   "tools": [
+    {
+     "name": "search_federal_documents",
+     "description": "Search by term, type, agency slug and inclusive publication dates (YYYY-MM-DD).",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "doc_type",
+       "type": null,
+       "required": false,
+       "enum": [
+        "RULE",
+        "PRORULE",
+        "NOTICE",
+        "PRESDOCU",
+        null
+       ]
+      },
+      {
+       "name": "agency",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "start_date",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "end_date",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "emissions",
+      "doc_type": "RULE",
+      "agency": "environmental-protection-agency",
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31"
+     },
+     "example_source": "readme",
+     "output_note": "15 documents by relevance with a keyword, newest first otherwise. Inclusive publication dates."
+    },
+    {
+     "name": "get_document_detail",
+     "description": "Retrieve a document by number with abstract, CFR citations, dates and source links.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "document_number",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "document_number": "2021-01765"
+     },
+     "example_source": "readme",
+     "output_note": "One document with the full upstream metadata, including abstract, CFR references, agencies, effective and comment dates, HTML and PDF links when available."
+    },
+    {
+     "name": "get_executive_orders",
+     "description": "Newest executive orders, optionally by president slug and keyword.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "president",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "query",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "president": "joe-biden",
+      "query": "climate"
+     },
+     "example_source": "readme",
+     "output_note": "15 executive orders, newest first. Use a president slug."
+    },
+    {
+     "name": "get_open_comment_rules",
+     "description": "Proposed rules with deadlines today or later in US Eastern time, earliest first.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "agency",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "query",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "agency": "food-and-drug-administration",
+      "query": "food"
+     },
+     "example_source": "readme",
+     "output_note": "15 proposed rules by closest deadline, including today in US Eastern time."
+    },
+    {
+     "name": "search_agencies",
+     "description": "Find agency slugs by name, abbreviation, slug or description.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 25,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "SEC"
+     },
+     "example_source": "readme",
+     "output_note": "25 agencies matched by name, short name, slug or description. Directory cached for one hour per process."
+    },
+    {
+     "name": "get_public_inspection_today",
+     "description": "Current public inspection filings, optionally by agency slug.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "agency",
+       "type": "string|null",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "agency": "securities-and-exchange-commission"
+     },
+     "example_source": "readme",
+     "output_note": "20 filings from the current public inspection list, filtered by agency before limiting."
+    }
+   ]
+  },
+  {
+   "slug": "package-registry-deps-mcp-server",
+   "key": "package-registry-deps",
+   "title": "Package Registry & Dependencies MCP Server",
+   "name": "Package Registry & Dependencies MCP Server",
+   "summary": "6 tools. Compare packages, dependencies, downloads, licenses and OpenSSF Scorecards.",
+   "description": "Compare npm, PyPI and Rust crates. Look up dependencies, licenses, downloads, deps.dev versions and OpenSSF Scorecards via MCP or dataset runs.",
+   "directory_category": "Developer Tools",
+   "group": "devsecops",
+   "tags": [
+    "npm",
+    "pypi",
+    "crates",
+    "openssf"
+   ],
+   "remote_url": "https://kdata-works--package-registry-deps-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "npm",
+     "url": "https://www.npmjs.com/"
+    },
+    {
+     "name": "PyPI",
+     "url": "https://pypi.org/"
+    },
+    {
+     "name": "crates.io",
+     "url": "https://crates.io/"
+    },
+    {
+     "name": "deps.dev",
+     "url": "https://deps.dev/"
+    },
+    {
+     "name": "OpenSSF",
+     "url": "https://scorecard.dev/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "compare_packages",
+    "note": "Arguments {\"system\":\"npm\",\"packages\":[\"express\",\"fastify\"]} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "system": "npm",
+     "packages": [
+      {
+       "package": "express",
+       "version": "5.1.0",
+       "license": "MIT",
+       "weekly_downloads": 42000000,
+       "recent_downloads": null,
+       "downloads": null,
+       "published_at": "2025-03-31",
+       "deprecated": false,
+       "yanked": null
+      },
+      {
+       "package": "fastify",
+       "version": "5.4.0",
+       "license": "MIT",
+       "weekly_downloads": 2300000,
+       "recent_downloads": null,
+       "downloads": null,
+       "published_at": "2025-06-12",
+       "deprecated": false,
+       "yanked": null
+      }
+     ]
+    }
+   },
+   "tools": [
+    {
+     "name": "get_npm_package_info",
+     "description": "npm latest tag, weekly downloads and up to 30 dependencies.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "package",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "package": "@types/node"
+     },
+     "example_source": "readme",
+     "output_note": "Latest tag, description, license, deprecation, repository, last week's downloads, first 30 direct dependencies"
+    },
+    {
+     "name": "get_pypi_package_info",
+     "description": "PyPI Python requirements, dependencies and five recent releases.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "package",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "package": "requests"
+     },
+     "example_source": "readme",
+     "output_note": "Latest version, Python requirement, license, summary, first 30 requirements, five most recent releases by first upload"
+    },
+    {
+     "name": "get_crate_info",
+     "description": "Latest Rust crate version, MSRV, license and downloads.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "crate",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "crate": "serde"
+     },
+     "example_source": "readme",
+     "output_note": "Maximum version, Rust MSRV, license, category IDs, repository, total and recent downloads"
+    },
+    {
+     "name": "get_package_versions_depsdev",
+     "description": "Newest publications and default version from deps.dev.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "system",
+       "type": "string",
+       "required": true,
+       "enum": [
+        "npm",
+        "pypi",
+        "cargo",
+        "go",
+        "maven",
+        "nuget"
+       ]
+      },
+      {
+       "name": "package",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "system": "go",
+      "package": "golang.org/x/text",
+      "limit": 15
+     },
+     "example_source": "readme",
+     "output_note": "Newest publications, dates and default version even if outside the page. Supports npm, pypi, cargo, go, maven (group:artifact), nuget. Limit 1–100, default 15."
+    },
+    {
+     "name": "get_openssf_scorecard",
+     "description": "OpenSSF score, checks and repository metrics for github.com/owner/repo.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "project",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "project": "github.com/ossf/scorecard"
+     },
+     "example_source": "readme",
+     "output_note": "Score 0–10, date, check details, stars, forks and open issues. A negative check score means the check did not complete."
+    },
+    {
+     "name": "compare_packages",
+     "description": "Compare up to six packages from a single registry in input order.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "system",
+       "type": "string",
+       "required": true,
+       "enum": [
+        "npm",
+        "pypi",
+        "cargo"
+       ]
+      },
+      {
+       "name": "packages",
+       "type": "array<string>",
+       "required": true,
+       "minItems": 1,
+       "maxItems": 6
+      }
+     ],
+     "example_args": {
+      "system": "npm",
+      "packages": [
+       "express",
+       "koa"
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "One to six distinct names in npm, pypi or cargo. Ordered rows with version, license, available download or release metrics and deprecation status. Any lookup failure fails the comparison."
+    }
+   ]
+  },
+  {
+   "slug": "dns-rdap-domain-intel-mcp-server",
+   "key": "dns-rdap-domain-intel",
+   "title": "DNS & RDAP Domain Intelligence MCP Server",
+   "name": "DNS & RDAP Domain Intelligence MCP Server",
+   "summary": "6 tools. Review DNS records, mail policy and domain, IP or ASN registration data.",
+   "description": "Check DNS, SPF, DMARC, CAA and domain, IP or ASN registration via MCP or dataset runs.",
+   "directory_category": "Networking",
+   "group": "devsecops",
+   "tags": [
+    "dns",
+    "rdap",
+    "dmarc"
+   ],
+   "remote_url": "https://kdata-works--dns-rdap-domain-intel-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "Google Public DNS",
+     "url": "https://developers.google.com/speed/public-dns"
+    },
+    {
+     "name": "RDAP",
+     "url": "https://rdap.org/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "audit_email_security",
+    "note": "Arguments {\"domain\":\"example.com\"} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "domain": "example.com",
+     "mx": [
+      "10 smtp.google.com."
+     ],
+     "mx_provider": "Google Workspace",
+     "spf": {
+      "records": [
+       "v=spf1 include:_spf.google.com ~all"
+      ],
+      "mechanisms": [
+       "include:_spf.google.com",
+       "~all"
+      ],
+      "all": "~all"
+     },
+     "dmarc": {
+      "records": [
+       "v=DMARC1; p=reject; rua=mailto:dmarc@example.com"
+      ],
+      "p": "reject",
+      "pct": 100,
+      "rua": [
+       "mailto:dmarc@example.com"
+      ]
+     },
+     "caa": [
+      "0 issue \"pki.goog\""
+     ],
+     "grade": "moderate",
+     "missing": [],
+     "dnssec_ad": false
+    }
+   },
+   "tools": [
+    {
+     "name": "lookup_dns_records",
+     "description": "Query DNS records with per-query authenticated data flags.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "domain",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "record_types",
+       "type": "array|null",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 8
+      }
+     ],
+     "example_args": {
+      "domain": "example.com",
+      "record_types": [
+       "MX",
+       "TXT"
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "A, AAAA, MX, NS, TXT and CAA by default. CNAME and SOA also supported. Per-type values, DNS status and AD."
+    },
+    {
+     "name": "lookup_domain_rdap",
+     "description": "Return domain registration, expiry and delegation.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "domain",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "domain": "google.com"
+     },
+     "example_source": "live_test",
+     "output_note": "Registrar, registration, last change, expiry, UTC calendar days left, statuses, nameservers and delegation signature flag"
+    },
+    {
+     "name": "audit_email_security",
+     "description": "Summarize published mail policies and CAA.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "domain",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "domain": "example.com"
+     },
+     "example_source": "readme",
+     "output_note": "MX, estimated provider, SPF terms, DMARC policy, aggregate reporting destinations, percentage, CAA, missing records and grade"
+    },
+    {
+     "name": "lookup_ip_rdap",
+     "description": "Return public IP network registration.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "ip",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "ip": "8.8.8.8"
+     },
+     "example_source": "live_test",
+     "output_note": "Public IPv4 or IPv6 network range, CIDR list, name, country and registrant"
+    },
+    {
+     "name": "lookup_asn_rdap",
+     "description": "Return ASN registration, e.g. AS13335.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "asn",
+       "type": "integer|string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "asn": "AS13335"
+     },
+     "example_source": "live_test",
+     "output_note": "Integer or string such as AS13335. Registry name, country, registrant and dates"
+    },
+    {
+     "name": "compare_domains_posture",
+     "description": "Compare mail and DNS indicators for up to five domains.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "domains",
+       "type": "array<string>",
+       "required": true,
+       "minItems": 1,
+       "maxItems": 5
+      }
+     ],
+     "example_args": {
+      "domains": [
+       "google.com",
+       "cloudflare.com"
+      ]
+     },
+     "example_source": "live_test",
+     "output_note": "One to five distinct domains in input order. A failed lookup fails the comparison."
+    }
+   ]
+  },
+  {
+   "slug": "fdic-bank-risk-mcp-server",
+   "key": "fdic-bank-risk",
+   "title": "FDIC Bank Risk MCP Server",
+   "name": "FDIC Bank Risk MCP Server",
+   "summary": "6 tools. Compare US bank Call Reports, branch networks and failure records.",
+   "description": "Search US banks, compare quarterly Call Reports, track failures and map branch networks with FDIC BankFind Suite data.",
+   "directory_category": "Finance",
+   "group": "quant",
+   "tags": [
+    "fdic",
+    "banks",
+    "call-reports"
+   ],
+   "remote_url": "https://kdata-works--fdic-bank-risk-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "FDIC BankFind",
+     "url": "https://banks.data.fdic.gov/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "compare_banks",
+    "note": "Arguments {\"certs\":[628,3510]} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "banks": [
+      {
+       "CERT": 628,
+       "REPDTE": 20260930,
+       "ASSET": 3580000000,
+       "DEP": 2620000000,
+       "EQ": 345000000,
+       "NETINC": 41000000,
+       "NETINCQ": 14000000,
+       "ROA": 1.56,
+       "ROE": 16.2,
+       "LNLSNET": 1350000000,
+       "RBC1RWAJ": 15.1,
+       "IDT1CER": 15.1,
+       "net_loans_to_deposits_pct": 51.53,
+       "equity_to_assets_pct": 9.64,
+       "NAME": "JPMorgan Chase Bank, National Association",
+       "OFFICES": 4900,
+       "ACTIVE": 1,
+       "profile_date": 20260930
+      },
+      {
+       "CERT": 3510,
+       "REPDTE": 20260930,
+       "ASSET": 2590000000,
+       "DEP": 2010000000,
+       "EQ": 252000000,
+       "NETINC": 22000000,
+       "NETINCQ": 7500000,
+       "ROA": 1.15,
+       "ROE": 11.8,
+       "LNLSNET": 1080000000,
+       "RBC1RWAJ": 12.9,
+       "IDT1CER": 12.9,
+       "net_loans_to_deposits_pct": 53.73,
+       "equity_to_assets_pct": 9.73,
+       "NAME": "Bank of America, National Association",
+       "OFFICES": 3700,
+       "ACTIVE": 1,
+       "profile_date": 20260930
+      }
+     ],
+     "units": {
+      "amounts": "USD thousands",
+      "ratios": "percent",
+      "ratio_changes": "percentage points"
+     }
+    }
+   },
+   "tools": [
+    {
+     "name": "search_banks",
+     "description": "Find banks by name or city and headquarters state, largest first.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "active_only",
+       "type": "boolean",
+       "required": false,
+       "default": true
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "Chase",
+      "state": "OH",
+      "active_only": true,
+      "limit": 15
+     },
+     "example_source": "readme",
+     "output_note": "Name or city search, headquarters state, CERT, ASSET, DEP, ESTYMD, BKCLASS and charter. Omit filters for largest active banks. False includes inactive banks."
+    },
+    {
+     "name": "get_bank_profile",
+     "description": "Headquarters, top holder, offices and active status by FDIC CERT.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "cert",
+       "type": "integer",
+       "required": true,
+       "minimum": 1,
+       "maximum": 999999
+      }
+     ],
+     "example_args": {
+      "cert": 628
+     },
+     "example_source": "readme",
+     "output_note": "Headquarters, top holder NAMEHCR, ACTIVE, end date, deposits, assets and OFFICES including headquarters. Inactive status alone does not imply failure."
+    },
+    {
+     "name": "get_bank_financials",
+     "description": "Quarterly Call Reports with absolute QoQ and YoY changes. USD thousands.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "cert",
+       "type": "integer",
+       "required": true,
+       "minimum": 1,
+       "maximum": 999999
+      },
+      {
+       "name": "quarters",
+       "type": "integer",
+       "required": false,
+       "default": 8,
+       "minimum": 1,
+       "maximum": 40
+      }
+     ],
+     "example_args": {
+      "cert": 628,
+      "quarters": 8
+     },
+     "example_source": "readme",
+     "output_note": "Latest 1–40 available reports, newest first, latest quarter vs prior quarter and same quarter last year."
+    },
+    {
+     "name": "compare_banks",
+     "description": "Latest available financials per bank and current office counts in input order.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "certs",
+       "type": "array<integer>",
+       "required": true,
+       "minItems": 1,
+       "maxItems": 6
+      }
+     ],
+     "example_args": {
+      "certs": [
+       628,
+       3510
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "1–6 distinct CERTs in input order. Check each REPDTE and profile_date before comparing. Missing reports fail the call."
+    },
+    {
+     "name": "search_bank_failures",
+     "description": "Failures since start_year inclusive, newest first. USD thousands.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "state",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "start_year",
+       "type": "integer",
+       "required": false,
+       "minimum": 1934,
+       "maximum": 9999
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "state": "CA",
+      "start_year": 2023,
+      "limit": 15
+     },
+     "example_source": "readme",
+     "output_note": "Failures only, by failed bank state PSTALP and inclusive year. BIDNAME is the acquirer. QBFASSET, QBFDEP and COST are assets, deposits and estimated resolution cost."
+    },
+    {
+     "name": "get_bank_branches",
+     "description": "Sample addresses and full state and city counts, including main offices.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "cert",
+       "type": "integer",
+       "required": true,
+       "minimum": 1,
+       "maximum": 999999
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 25,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "cert": 628,
+      "state": "NY",
+      "limit": 25
+     },
+     "example_source": "readme",
+     "output_note": "Office addresses including main offices. Counts cover every matching location, grouped by state and city. Inconsistent pages or more than 10,000 offices fail the call."
+    }
+   ]
+  },
+  {
+   "slug": "nhtsa-vehicle-safety-mcp-server",
+   "key": "nhtsa-vehicle-safety",
+   "title": "NHTSA Vehicle Safety MCP Server",
+   "name": "NHTSA Vehicle Safety MCP Server",
+   "summary": "6 tools. Decode VINs and compare vehicle recalls, consumer complaints and NCAP ratings.",
+   "description": "Decode VINs and compare NHTSA recalls, consumer complaints and NCAP ratings via MCP or dataset runs.",
+   "directory_category": "Transportation",
+   "group": "bio",
+   "tags": [
+    "nhtsa",
+    "vin",
+    "ncap"
+   ],
+   "remote_url": "https://kdata-works--nhtsa-vehicle-safety-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.008,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "NHTSA",
+     "url": "https://www.nhtsa.gov/"
+    },
+    {
+     "name": "vPIC",
+     "url": "https://vpic.nhtsa.dot.gov/"
+    }
+   ],
+   "source_note": null,
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "compare_vehicles_safety",
+    "note": "Arguments {\"vehicles\":[{\"make\":\"Toyota\",\"model\":\"Camry\",\"model_year\":2022},{\"make\":\"Honda\",\"model\":\"Accord\",\"model_year\":2022}]} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "vehicles": [
+      {
+       "make": "Toyota",
+       "model": "Camry",
+       "model_year": 2022,
+       "recalls": 3,
+       "complaints": 214,
+       "fires": 2,
+       "crashes": 31,
+       "overall_ratings": [
+        5
+       ]
+      },
+      {
+       "make": "Honda",
+       "model": "Accord",
+       "model_year": 2022,
+       "recalls": 2,
+       "complaints": 187,
+       "fires": 1,
+       "crashes": 24,
+       "overall_ratings": [
+        5
+       ]
+      }
+     ]
+    }
+   },
+   "tools": [
+    {
+     "name": "decode_vin",
+     "description": "Decode VIN specifications and vPIC warnings.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "vin",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "vin": "1HGCM82633A004352"
+     },
+     "example_source": "live_test",
+     "output_note": "vPIC specifications, safety equipment and decoder warnings"
+    },
+    {
+     "name": "get_vehicle_recalls",
+     "description": "List newest model-year recall campaigns and remedies.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "make",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model_year",
+       "type": "integer",
+       "required": true,
+       "minimum": 1900,
+       "maximum": 2100
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 25,
+       "minimum": 1,
+       "maximum": 50
+      }
+     ],
+     "example_args": {
+      "make": "Toyota",
+      "model": "Camry",
+      "model_year": 2018
+     },
+     "example_source": "live_test",
+     "output_note": "Total and newest campaigns with risk and remedy excerpts"
+    },
+    {
+     "name": "get_vehicle_complaints",
+     "description": "Aggregate all complaints and summarize recent reports.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "make",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model_year",
+       "type": "integer",
+       "required": true,
+       "minimum": 1900,
+       "maximum": 2100
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 50
+      }
+     ],
+     "example_args": {
+      "make": "Toyota",
+      "model": "Camry",
+      "model_year": 2018
+     },
+     "example_source": "live_test",
+     "output_note": "All-report totals, five most reported components and recent incident facts"
+    },
+    {
+     "name": "get_safety_ratings",
+     "description": "Return NCAP stars and features by vehicle ID.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "make",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "model_year",
+       "type": "integer",
+       "required": true,
+       "minimum": 1900,
+       "maximum": 2100
+      }
+     ],
+     "example_args": {
+      "make": "Toyota",
+      "model": "Camry",
+      "model_year": 2018
+     },
+     "example_source": "live_test",
+     "output_note": "NCAP overall, frontal, side and rollover stars and features by VehicleId"
+    },
+    {
+     "name": "audit_vin_safety",
+     "description": "Decode VIN and report model-year safety data, without repair status.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "vin",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "vin": "1HGCM82633A004352"
+     },
+     "example_source": "readme",
+     "output_note": "Decoded model-year, newest 25 campaigns, complaint totals and all matching trims"
+    },
+    {
+     "name": "compare_vehicles_safety",
+     "description": "Compare counts and available NCAP stars in input order.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "vehicles",
+       "type": "array<object>",
+       "required": true,
+       "minItems": 1,
+       "maxItems": 5
+      }
+     ],
+     "example_args": {
+      "vehicles": [
+       {
+        "make": "Toyota",
+        "model": "Camry",
+        "model_year": 2022
+       },
+       {
+        "make": "Honda",
+        "model": "Accord",
+        "model_year": 2022
+       }
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "Counts and distinct available overall ratings per row, in request order"
+    }
+   ]
+  },
+  {
+   "slug": "eu-ted-procurement-mcp-server",
+   "key": "eu-ted-procurement",
+   "title": "EU TED Procurement MCP Server",
+   "name": "EU TED Procurement MCP Server",
+   "summary": "6 tools. Find EU tenders and awards by buyer, country or CPV code and summarize activity.",
+   "description": "Search EU TED tenders and contract awards by CPV, country or buyer and summarize recent procurement activity.",
+   "directory_category": "Government",
+   "group": "govcon",
+   "tags": [
+    "eu",
+    "ted",
+    "procurement",
+    "cpv"
+   ],
+   "remote_url": "https://kdata-works--eu-ted-procurement-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "TED",
+     "url": "https://ted.europa.eu/"
+    },
+    {
+     "name": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "name": "TED legal notice",
+     "url": "https://ted.europa.eu/en/legal-notice"
+    }
+   ],
+   "source_note": "TED, Publications Office of the European Union. We select fields, normalize dates and language, and aggregate counts. SIMAP editorial content uses CC BY 4.0. For notices, see the TED legal notice.",
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "summarize_eu_procurement_market",
+    "note": "Arguments {\"cpv_code\":\"72000000\",\"countries\":[\"DEU\",\"FRA\"],\"sample_size\":30} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "source": "Publications Office of the European Union — TED, normalized metadata",
+     "scope": "ALL",
+     "sample_size": 30,
+     "by_country": {
+      "DEU": 17,
+      "FRA": 13
+     },
+     "top_buyers": [
+      {
+       "buyer": "Example City IT Services",
+       "count": 3
+      },
+      {
+       "buyer": "Example Regional Authority",
+       "count": 2
+      }
+     ],
+     "by_publication_date": {
+      "2026-12-16": 9,
+      "2026-12-17": 12,
+      "2026-12-18": 9
+     }
+    }
+   },
+   "tools": [
+    {
+     "name": "search_eu_tenders",
+     "description": "Find newest TED calls. Filter by text, buyer countries, exact CPV or publication date. Each notice has is_open from its deadlines; set open_only for biddable calls.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false,
+       "description": "Plain text phrase. No double quotes, ~, brackets, * or upper-case AND/OR/NOT"
+      },
+      {
+       "name": "countries",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 30,
+       "enum": [
+        "ABW",
+        "AFG",
+        "AGO",
+        "AIA",
+        "ALA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "ATF",
+        "ATG",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BES",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLM",
+        "BLR",
+        "BLZ",
+        "BMU",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BRN",
+        "BTN",
+        "BVT",
+        "BWA",
+        "CAF",
+        "CAN",
+        "CCK",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "COD",
+        "COG",
+        "COK",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CUW",
+        "CXR",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DJI",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ERI",
+        "ESH",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FJI",
+        "FLK",
+        "FRA",
+        "FRO",
+        "FSM",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GIN",
+        "GLP",
+        "GMB",
+        "GNB",
+        "GNQ",
+        "GRC",
+        "GRD",
+        "GRL",
+        "GTM",
+        "GUF",
+        "GUM",
+        "GUY",
+        "HKG",
+        "HMD",
+        "HND",
+        "HRV",
+        "HTI",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IOT",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KGZ",
+        "KHM",
+        "KIR",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LAO",
+        "LBN",
+        "LBR",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LSO",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAF",
+        "MAR",
+        "MCO",
+        "MDA",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MHL",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MNG",
+        "MNP",
+        "MOZ",
+        "MRT",
+        "MSR",
+        "MTQ",
+        "MUS",
+        "MWI",
+        "MYS",
+        "MYT",
+        "NAM",
+        "NCL",
+        "NER",
+        "NFK",
+        "NGA",
+        "NIC",
+        "NIU",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NRU",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PCN",
+        "PER",
+        "PHL",
+        "PLW",
+        "PNG",
+        "POL",
+        "PRI",
+        "PRK",
+        "PRT",
+        "PRY",
+        "PSE",
+        "PYF",
+        "QAT",
+        "REU",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SDN",
+        "SEN",
+        "SGP",
+        "SGS",
+        "SHN",
+        "SJM",
+        "SLB",
+        "SLE",
+        "SLV",
+        "SMR",
+        "SOM",
+        "SPM",
+        "SRB",
+        "SSD",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SWZ",
+        "SXM",
+        "SYC",
+        "SYR",
+        "TCA",
+        "TCD",
+        "TGO",
+        "THA",
+        "TJK",
+        "TKL",
+        "TKM",
+        "TLS",
+        "TON",
+        "TTO",
+        "TUN",
+        "TUR",
+        "TUV",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "UMI",
+        "URY",
+        "USA",
+        "UZB",
+        "VAT",
+        "VCT",
+        "VEN",
+        "VGB",
+        "VIR",
+        "VNM",
+        "VUT",
+        "WLF",
+        "WSM",
+        "YEM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+       ]
+      },
+      {
+       "name": "cpv_code",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "published_since",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "active_only",
+       "type": "boolean",
+       "required": false,
+       "default": true,
+       "description": "TED ACTIVE scope = current notice versions, not a deadline filter. Check is_open or use open_only."
+      },
+      {
+       "name": "open_only",
+       "type": "boolean",
+       "required": false,
+       "default": false,
+       "description": "Keep only notices whose tender deadline is today (UTC) or later. Notices without a deadline are excluded."
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "countries": [
+       "NLD"
+      ],
+      "cpv_code": "45000000",
+      "open_only": true
+     },
+     "example_source": "readme",
+     "output_note": "TED ACTIVE scope by default (current notice versions, which can include passed deadlines). Set open_only for calls still accepting tenders, or active_only to false for history."
+    },
+    {
+     "name": "get_tender_notice",
+     "description": "Look up a TED publication such as 123456-2026 with HTML and PDF links.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "publication_number",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "publication_number": "123456-2026"
+     },
+     "example_source": "readme",
+     "output_note": "One publication across all dates with TED HTML and PDF links. Use a number from a search."
+    },
+    {
+     "name": "search_contract_awards",
+     "description": "Search award history by full text including supplier names. Returns winners and values when reported.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false,
+       "description": "Plain text phrase. No double quotes, ~, brackets, * or upper-case AND/OR/NOT"
+      },
+      {
+       "name": "countries",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 30,
+       "enum": [
+        "ABW",
+        "AFG",
+        "AGO",
+        "AIA",
+        "ALA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "ATF",
+        "ATG",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BES",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLM",
+        "BLR",
+        "BLZ",
+        "BMU",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BRN",
+        "BTN",
+        "BVT",
+        "BWA",
+        "CAF",
+        "CAN",
+        "CCK",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "COD",
+        "COG",
+        "COK",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CUW",
+        "CXR",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DJI",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ERI",
+        "ESH",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FJI",
+        "FLK",
+        "FRA",
+        "FRO",
+        "FSM",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GIN",
+        "GLP",
+        "GMB",
+        "GNB",
+        "GNQ",
+        "GRC",
+        "GRD",
+        "GRL",
+        "GTM",
+        "GUF",
+        "GUM",
+        "GUY",
+        "HKG",
+        "HMD",
+        "HND",
+        "HRV",
+        "HTI",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IOT",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KGZ",
+        "KHM",
+        "KIR",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LAO",
+        "LBN",
+        "LBR",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LSO",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAF",
+        "MAR",
+        "MCO",
+        "MDA",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MHL",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MNG",
+        "MNP",
+        "MOZ",
+        "MRT",
+        "MSR",
+        "MTQ",
+        "MUS",
+        "MWI",
+        "MYS",
+        "MYT",
+        "NAM",
+        "NCL",
+        "NER",
+        "NFK",
+        "NGA",
+        "NIC",
+        "NIU",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NRU",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PCN",
+        "PER",
+        "PHL",
+        "PLW",
+        "PNG",
+        "POL",
+        "PRI",
+        "PRK",
+        "PRT",
+        "PRY",
+        "PSE",
+        "PYF",
+        "QAT",
+        "REU",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SDN",
+        "SEN",
+        "SGP",
+        "SGS",
+        "SHN",
+        "SJM",
+        "SLB",
+        "SLE",
+        "SLV",
+        "SMR",
+        "SOM",
+        "SPM",
+        "SRB",
+        "SSD",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SWZ",
+        "SXM",
+        "SYC",
+        "SYR",
+        "TCA",
+        "TCD",
+        "TGO",
+        "THA",
+        "TJK",
+        "TKL",
+        "TKM",
+        "TLS",
+        "TON",
+        "TTO",
+        "TUN",
+        "TUR",
+        "TUV",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "UMI",
+        "URY",
+        "USA",
+        "UZB",
+        "VAT",
+        "VCT",
+        "VEN",
+        "VGB",
+        "VIR",
+        "VNM",
+        "VUT",
+        "WLF",
+        "WSM",
+        "YEM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+       ]
+      },
+      {
+       "name": "cpv_code",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "published_since",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "Siemens",
+      "countries": [
+       "DEU"
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "Full-text award history. Check winners for an actual supplier match."
+    },
+    {
+     "name": "search_tenders_by_buyer",
+     "description": "Find current or historical calls by contracting authority name. Check is_open, or set open_only for calls still accepting tenders.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "buyer_name",
+       "type": "string",
+       "required": true,
+       "description": "Plain text phrase. No double quotes, ~, brackets, * or upper-case AND/OR/NOT"
+      },
+      {
+       "name": "countries",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 30,
+       "enum": [
+        "ABW",
+        "AFG",
+        "AGO",
+        "AIA",
+        "ALA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "ATF",
+        "ATG",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BES",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLM",
+        "BLR",
+        "BLZ",
+        "BMU",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BRN",
+        "BTN",
+        "BVT",
+        "BWA",
+        "CAF",
+        "CAN",
+        "CCK",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "COD",
+        "COG",
+        "COK",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CUW",
+        "CXR",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DJI",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ERI",
+        "ESH",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FJI",
+        "FLK",
+        "FRA",
+        "FRO",
+        "FSM",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GIN",
+        "GLP",
+        "GMB",
+        "GNB",
+        "GNQ",
+        "GRC",
+        "GRD",
+        "GRL",
+        "GTM",
+        "GUF",
+        "GUM",
+        "GUY",
+        "HKG",
+        "HMD",
+        "HND",
+        "HRV",
+        "HTI",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IOT",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KGZ",
+        "KHM",
+        "KIR",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LAO",
+        "LBN",
+        "LBR",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LSO",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAF",
+        "MAR",
+        "MCO",
+        "MDA",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MHL",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MNG",
+        "MNP",
+        "MOZ",
+        "MRT",
+        "MSR",
+        "MTQ",
+        "MUS",
+        "MWI",
+        "MYS",
+        "MYT",
+        "NAM",
+        "NCL",
+        "NER",
+        "NFK",
+        "NGA",
+        "NIC",
+        "NIU",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NRU",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PCN",
+        "PER",
+        "PHL",
+        "PLW",
+        "PNG",
+        "POL",
+        "PRI",
+        "PRK",
+        "PRT",
+        "PRY",
+        "PSE",
+        "PYF",
+        "QAT",
+        "REU",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SDN",
+        "SEN",
+        "SGP",
+        "SGS",
+        "SHN",
+        "SJM",
+        "SLB",
+        "SLE",
+        "SLV",
+        "SMR",
+        "SOM",
+        "SPM",
+        "SRB",
+        "SSD",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SWZ",
+        "SXM",
+        "SYC",
+        "SYR",
+        "TCA",
+        "TCD",
+        "TGO",
+        "THA",
+        "TJK",
+        "TKL",
+        "TKM",
+        "TLS",
+        "TON",
+        "TTO",
+        "TUN",
+        "TUR",
+        "TUV",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "UMI",
+        "URY",
+        "USA",
+        "UZB",
+        "VAT",
+        "VCT",
+        "VEN",
+        "VGB",
+        "VIR",
+        "VNM",
+        "VUT",
+        "WLF",
+        "WSM",
+        "YEM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+       ]
+      },
+      {
+       "name": "active_only",
+       "type": "boolean",
+       "required": false,
+       "default": false,
+       "description": "TED ACTIVE scope = current notice versions, not a deadline filter. Check is_open or use open_only."
+      },
+      {
+       "name": "open_only",
+       "type": "boolean",
+       "required": false,
+       "default": false,
+       "description": "Keep only notices whose tender deadline is today (UTC) or later. Notices without a deadline are excluded."
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "buyer_name": "Stadtwerke München",
+      "countries": [
+       "DEU"
+      ]
+     },
+     "example_source": "readme",
+     "output_note": "Buyer calls across all dates by default. Check is_open, or set open_only."
+    },
+    {
+     "name": "get_open_tenders_by_cpv",
+     "description": "Find calls by exact CPV whose tender deadline is today (UTC) or later (is_open true).",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "cpv_code",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "countries",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 30,
+       "enum": [
+        "ABW",
+        "AFG",
+        "AGO",
+        "AIA",
+        "ALA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "ATF",
+        "ATG",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BES",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLM",
+        "BLR",
+        "BLZ",
+        "BMU",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BRN",
+        "BTN",
+        "BVT",
+        "BWA",
+        "CAF",
+        "CAN",
+        "CCK",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "COD",
+        "COG",
+        "COK",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CUW",
+        "CXR",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DJI",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ERI",
+        "ESH",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FJI",
+        "FLK",
+        "FRA",
+        "FRO",
+        "FSM",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GIN",
+        "GLP",
+        "GMB",
+        "GNB",
+        "GNQ",
+        "GRC",
+        "GRD",
+        "GRL",
+        "GTM",
+        "GUF",
+        "GUM",
+        "GUY",
+        "HKG",
+        "HMD",
+        "HND",
+        "HRV",
+        "HTI",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IOT",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KGZ",
+        "KHM",
+        "KIR",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LAO",
+        "LBN",
+        "LBR",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LSO",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAF",
+        "MAR",
+        "MCO",
+        "MDA",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MHL",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MNG",
+        "MNP",
+        "MOZ",
+        "MRT",
+        "MSR",
+        "MTQ",
+        "MUS",
+        "MWI",
+        "MYS",
+        "MYT",
+        "NAM",
+        "NCL",
+        "NER",
+        "NFK",
+        "NGA",
+        "NIC",
+        "NIU",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NRU",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PCN",
+        "PER",
+        "PHL",
+        "PLW",
+        "PNG",
+        "POL",
+        "PRI",
+        "PRK",
+        "PRT",
+        "PRY",
+        "PSE",
+        "PYF",
+        "QAT",
+        "REU",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SDN",
+        "SEN",
+        "SGP",
+        "SGS",
+        "SHN",
+        "SJM",
+        "SLB",
+        "SLE",
+        "SLV",
+        "SMR",
+        "SOM",
+        "SPM",
+        "SRB",
+        "SSD",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SWZ",
+        "SXM",
+        "SYC",
+        "SYR",
+        "TCA",
+        "TCD",
+        "TGO",
+        "THA",
+        "TJK",
+        "TKL",
+        "TKM",
+        "TLS",
+        "TON",
+        "TTO",
+        "TUN",
+        "TUR",
+        "TUV",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "UMI",
+        "URY",
+        "USA",
+        "UZB",
+        "VAT",
+        "VCT",
+        "VEN",
+        "VGB",
+        "VIR",
+        "VNM",
+        "VUT",
+        "WLF",
+        "WSM",
+        "YEM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "cpv_code": "72000000",
+      "limit": 20
+     },
+     "example_source": "readme",
+     "output_note": "Calls whose tender deadline is today (UTC) or later. Every result has is_open true."
+    },
+    {
+     "name": "summarize_eu_procurement_market",
+     "description": "Count countries, buyers and publication dates in the newest N calls across all statuses. A snapshot of recent notices, often one publication day, not total market size.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "cpv_code",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "query",
+       "type": "string",
+       "required": false,
+       "description": "Plain text phrase. No double quotes, ~, brackets, * or upper-case AND/OR/NOT"
+      },
+      {
+       "name": "countries",
+       "type": "array<string>",
+       "required": false,
+       "minItems": 1,
+       "maxItems": 30,
+       "enum": [
+        "ABW",
+        "AFG",
+        "AGO",
+        "AIA",
+        "ALA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "ATF",
+        "ATG",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BES",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLM",
+        "BLR",
+        "BLZ",
+        "BMU",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BRN",
+        "BTN",
+        "BVT",
+        "BWA",
+        "CAF",
+        "CAN",
+        "CCK",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "COD",
+        "COG",
+        "COK",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CUW",
+        "CXR",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DJI",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ERI",
+        "ESH",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FJI",
+        "FLK",
+        "FRA",
+        "FRO",
+        "FSM",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GIN",
+        "GLP",
+        "GMB",
+        "GNB",
+        "GNQ",
+        "GRC",
+        "GRD",
+        "GRL",
+        "GTM",
+        "GUF",
+        "GUM",
+        "GUY",
+        "HKG",
+        "HMD",
+        "HND",
+        "HRV",
+        "HTI",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IOT",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KGZ",
+        "KHM",
+        "KIR",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LAO",
+        "LBN",
+        "LBR",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LSO",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAF",
+        "MAR",
+        "MCO",
+        "MDA",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MHL",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MNG",
+        "MNP",
+        "MOZ",
+        "MRT",
+        "MSR",
+        "MTQ",
+        "MUS",
+        "MWI",
+        "MYS",
+        "MYT",
+        "NAM",
+        "NCL",
+        "NER",
+        "NFK",
+        "NGA",
+        "NIC",
+        "NIU",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NRU",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PCN",
+        "PER",
+        "PHL",
+        "PLW",
+        "PNG",
+        "POL",
+        "PRI",
+        "PRK",
+        "PRT",
+        "PRY",
+        "PSE",
+        "PYF",
+        "QAT",
+        "REU",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SDN",
+        "SEN",
+        "SGP",
+        "SGS",
+        "SHN",
+        "SJM",
+        "SLB",
+        "SLE",
+        "SLV",
+        "SMR",
+        "SOM",
+        "SPM",
+        "SRB",
+        "SSD",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SWZ",
+        "SXM",
+        "SYC",
+        "SYR",
+        "TCA",
+        "TCD",
+        "TGO",
+        "THA",
+        "TJK",
+        "TKL",
+        "TKM",
+        "TLS",
+        "TON",
+        "TTO",
+        "TUN",
+        "TUR",
+        "TUV",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "UMI",
+        "URY",
+        "USA",
+        "UZB",
+        "VAT",
+        "VCT",
+        "VEN",
+        "VGB",
+        "VIR",
+        "VNM",
+        "VUT",
+        "WLF",
+        "WSM",
+        "YEM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+       ]
+      },
+      {
+       "name": "sample_size",
+       "type": "integer",
+       "required": false,
+       "default": 30,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "cpv_code": "33000000",
+      "sample_size": 30
+     },
+     "example_source": "readme",
+     "output_note": "Newest N calls across all statuses, grouped by buyer country, top ten buyers and publication date. A recent snapshot, often a single publication day, not total market size."
+    }
+   ]
+  },
+  {
+   "slug": "usaspending-govcon-mcp-server",
+   "key": "usaspending-govcon",
+   "title": "USAspending GovCon MCP Server",
+   "name": "USAspending GovCon MCP Server",
+   "summary": "6 tools. Find federal awards, contractors and agency budgets. Rank spending by industry or state.",
+   "description": "Search US federal awards and recipients, inspect agency budgets and rank spending by industry and state.",
+   "directory_category": "Government",
+   "group": "govcon",
+   "tags": [
+    "usaspending",
+    "govcon",
+    "naics"
+   ],
+   "remote_url": "https://kdata-works--usaspending-govcon-mcp-server.apify.actor/mcp",
+   "transport": "streamable-http",
+   "version": "0.1.0",
+   "memory_mb": [
+    256,
+    512
+   ],
+   "pricing": {
+    "usd_per_call": 0.01,
+    "start_usd": null,
+    "units_by_tool": {},
+    "event": "tool-call",
+    "status": "proposal-only"
+   },
+   "sources": [
+    {
+     "name": "USAspending API v2",
+     "url": "https://api.usaspending.gov/docs/endpoints"
+    }
+   ],
+   "source_note": "USAspending API v2. Agency reports may lag. Recipient totals can overlap across parent and child entities.",
+   "env_vars": [],
+   "caveats": [
+    {
+     "label": "Single-tenant",
+     "text": "calls run in your own Apify account, so charges and logs stay with you."
+    },
+    {
+     "label": "Limited permissions",
+     "text": "the Actor only reads the public sources above and returns results to your client. Review the permission level on the Store page before you grant access."
+    },
+    {
+     "label": "No charge on errors",
+     "text": "invalid input, upstream failures and health checks create no tool-call event. Rates are proposals until the live Store price is published."
+    }
+   ],
+   "sample_output": {
+    "tool": "search_federal_awards",
+    "note": "Arguments {\"query\":\"cybersecurity\",\"limit\":1} return this shape. Field names and nesting follow the tool's actual response. Values are illustrative and the excerpt may be shortened.",
+    "json": {
+     "award_group": "contracts",
+     "period": {
+      "start_date": "2025-12-20",
+      "end_date": "2026-12-19"
+     },
+     "results": [
+      {
+       "award_id": "47QFCA26F0001",
+       "recipient_name": "EXAMPLE FEDERAL SOLUTIONS LLC",
+       "recipient_uei": "ABCDEFGH1234",
+       "awarding_agency": "General Services Administration",
+       "award_amount": 48250000.0,
+       "total_outlays": 12600000.0,
+       "start_date": "2026-01-15",
+       "description": "CYBERSECURITY OPERATIONS SUPPORT SERVICES",
+       "generated_internal_id": "CONT_AWD_47QFCA26F0001_4732_47QTCK18D0001_4732",
+       "end_date": "2027-01-14",
+       "contract_award_type": "DELIVERY ORDER",
+       "naics": {
+        "code": "541512",
+        "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+       },
+       "psc": {
+        "code": "DJ01",
+        "description": "IT AND TELECOM - SECURITY AND COMPLIANCE SUPPORT SERVICES"
+       },
+       "description_truncated": false
+      }
+     ]
+    }
+   },
+   "tools": [
+    {
+     "name": "search_federal_awards",
+     "description": "Search prime awards by amount. Default period is 365 days inclusive.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "recipient",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "agency",
+       "type": "string",
+       "required": false,
+       "description": "Top-tier awarding agency: official name or abbreviation (e.g. Department of Defense, DOD, HHS), case-insensitive"
+      },
+      {
+       "name": "award_group",
+       "type": "string",
+       "required": false,
+       "default": "contracts",
+       "enum": [
+        "contracts",
+        "grants",
+        "idvs"
+       ]
+      },
+      {
+       "name": "start_date",
+       "type": "string",
+       "required": false,
+       "description": "YYYY-MM-DD, 2007-10-01 or later"
+      },
+      {
+       "name": "end_date",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "min_amount",
+       "type": "number",
+       "required": false,
+       "minimum": 0,
+       "maximum": 1e+16
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "recipient": "LOCKHEED",
+      "agency": "DOD",
+      "award_group": "contracts"
+     },
+     "example_source": "readme",
+     "output_note": "Prime awards sorted by USD amount. Use generated_internal_id for detail. Descriptions longer than 500 characters are cut, with description_truncated true."
+    },
+    {
+     "name": "get_award_detail",
+     "description": "Read one award using generated_internal_id from search, not the PIID.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "award_id",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "example_args": {
+      "award_id": "CONT_AWD_H907_9700_SPE2DX16D1500_9700"
+     },
+     "example_source": "readme",
+     "output_note": "Recipient, agencies, obligation, options, account outlay, period, location, NAICS and PSC when reported"
+    },
+    {
+     "name": "search_federal_contractors",
+     "description": "Search recipient profiles by name, UEI or DUNS, ranked by USD amount.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "keyword",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "award_type",
+       "type": "string",
+       "required": false,
+       "default": "contracts",
+       "enum": [
+        "contracts",
+        "grants",
+        "loans",
+        "all",
+        "direct_payments",
+        "other_financial_assistance"
+       ]
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "keyword": "BOEING",
+      "award_type": "contracts"
+     },
+     "example_source": "readme",
+     "output_note": "Recipient profile amounts, levels, UEI and DUNS. Parent and child totals may overlap."
+    },
+    {
+     "name": "get_agency_budgets",
+     "description": "Rank agencies by share of federal budget authority. Cached one hour.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "query": "Defense"
+     },
+     "example_source": "readme",
+     "output_note": "Agency budget authority, obligations, outlays, source share as fraction and share_percent for reported active FY/quarter"
+    },
+    {
+     "name": "get_spending_by_naics",
+     "description": "Rank contract obligations by NAICS industry. Defaults to 365 days.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "agency",
+       "type": "string",
+       "required": false,
+       "description": "Top-tier awarding agency: official name or abbreviation (e.g. Department of Defense, DOD, HHS), case-insensitive"
+      },
+      {
+       "name": "start_date",
+       "type": "string",
+       "required": false,
+       "description": "YYYY-MM-DD, 2007-10-01 or later"
+      },
+      {
+       "name": "end_date",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 15,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "agency": "Department of Defense",
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31"
+     },
+     "example_source": "readme",
+     "output_note": "Contract transaction obligations by industry"
+    },
+    {
+     "name": "get_spending_by_state",
+     "description": "Rank obligations by state of performance with per-capita USD.",
+     "read_only": true,
+     "units": 1,
+     "params": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "recipient",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "award_group",
+       "type": "string",
+       "required": false,
+       "default": "contracts",
+       "enum": [
+        "contracts",
+        "grants",
+        "idvs"
+       ]
+      },
+      {
+       "name": "start_date",
+       "type": "string",
+       "required": false,
+       "description": "YYYY-MM-DD, 2007-10-01 or later"
+      },
+      {
+       "name": "end_date",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "limit",
+       "type": "integer",
+       "required": false,
+       "default": 20,
+       "minimum": 1,
+       "maximum": 100
+      }
+     ],
+     "example_args": {
+      "award_group": "grants",
+      "query": "health"
+     },
+     "example_source": "readme",
+     "output_note": "Transaction obligations by place of performance, including reported territories. Per-capita USD uses source values or amount divided by positive population."
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "servers": 12,
+  "tools": 72
+ }
+}

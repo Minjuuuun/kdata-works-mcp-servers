@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minjuuuun/defillama-crypto-tvl-yields-mcp-server",
+  "title": "DeFiLlama Crypto MCP Server | TVL, Fees & DEX Volume",
+  "description": "6 tools. Compare DeFi TVL, stablecoins, protocol fees, DEX volume and token prices.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdata-works--defillama-crypto-tvl-yields-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
